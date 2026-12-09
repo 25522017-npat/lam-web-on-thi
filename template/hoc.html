@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học theo chương – {{TEN_WEB}}</title>
+<meta name="description" content="Lý thuyết {{MON}} theo chương: tóm tắt, cách nhận dạng câu hỏi, ví dụ có lời giải, lỗi hay mất điểm.">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body data-page="hoc" data-toc>
+<script src="assets/shell.js"></script>
+
+<!-- Mỗi chương là 1 <section class="lesson" id="chN">, mục lục bên trái trỏ tới id đó.
+     Khối có sẵn: p.sum (tóm tắt), table.ref trong div.tbl-scroll (bảng tra), div.tip (mẹo), div.note (ghi chú), div.trap (lỗi hay mất điểm),
+     ol.steps (các bước giải), pre.code > code.sql (code, có nút Copy), p.src (nguồn: slide + trang). -->
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Mục lục">
+  <p>Mục lục</p>
+  <a href="#ch1"><b>1</b>Tên chương 1</a>
+  <a href="#ch2"><b>2</b>Tên chương 2</a>
+</nav>
+
+<main class="content">
+
+<div class="hero">
+  <p class="kicker">Lý thuyết · Học theo chương</p>
+  <h1>{{MON}} theo chương</h1>
+  <p class="lede">SỬA: nói đề thi hỏi chương nào nhiều nhất (bao nhiêu điểm) để người học biết chương nào cần đọc kỹ.</p>
+</div>
+
+<section class="lesson" id="ch1">
+  <h2><span class="no">1</span>Tên chương 1</h2>
+  <p class="sum">SỬA: 1–2 câu: chương này ra thi thế nào, cần nắm gì.</p>
+  <div class="tbl-scroll"><table class="ref">
+    <tr><th>Khái niệm</th><th>Ý chính</th></tr>
+    <tr><td><b>Khái niệm A</b></td><td>Định nghĩa ngắn, đúng như tài liệu.</td></tr>
+  </table></div>
+  <div class="trap"><p>Lỗi hay mất điểm: …</p></div>
+  <p class="src">Nguồn: slide Ch1 tr. …</p>
+</section>
+
+<section class="lesson" id="ch2">
+  <h2><span class="no">2</span>Tên chương 2</h2>
+  <p class="sum">SỬA: tóm tắt chương 2.</p>
+  <ol class="steps">
+    <li><b>Bước 1</b>: …</li>
+    <li><b>Bước 2</b>: …</li>
+  </ol>
+  <div class="tip"><p>Ví dụ có lời giải:</p></div>
+  <pre class="code"><code class="sql">SELECT * FROM BANG;</code></pre>
+  <p class="src">Nguồn: slide Ch2 tr. …</p>
+</section>
+
+</main>
+</div>
+<!-- MO-DUN -->
+<script src="assets/app.js"></script>
+</body>
+</html>
