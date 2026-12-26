@@ -1,6 +1,7 @@
 // Tạo web ôn thi mới từ bộ khung của skill.
 //   node tao-web.mjs <thư mục mới> --ten "Ôn thi KTMT cuối kỳ" --mon "Kiến trúc máy tính" --id ktmt-ck [--ma-mon IT006] [--truong "…"] [--brand KTMT]
 //   node tao-web.mjs <thư mục mới> --mau csdl          (web mẫu CSDL đầy đủ dữ liệu + mô-đun phụ thuộc hàm; các tham số khác tùy chọn)
+//   [--hub https://<tên>.github.io/on-thi/]           (link trang tổng hợp các web ôn thi: hiện nút "← Tất cả môn" trên thanh menu)
 // Thư mục đích phải chưa có hoặc trống, để không ghi đè web đang có.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,11 +16,12 @@ const MAU = {
 };
 const mau = opt('mau');
 const die = m => { console.error(m); process.exit(1); };
-if (!dest) die('Cách dùng: node tao-web.mjs <thư mục mới> --ten "…" --mon "…" --id ten-ngan [--ma-mon …] [--truong …] [--brand …] [--mau csdl]');
+if (!dest) die('Cách dùng: node tao-web.mjs <thư mục mới> --ten "…" --mon "…" --id ten-ngan [--ma-mon …] [--truong …] [--brand …] [--mau csdl] [--hub https://…]');
 if (mau && !MAU[mau]) die(`Không có mẫu '${mau}'. Mẫu có sẵn: ${Object.keys(MAU).join(', ')}`);
 const val = k => opt(k) ?? (mau ? MAU[mau][k] : undefined);
 for (const k of ['ten', 'mon', 'id']) if (!val(k)) die(`Thiếu --${k}`);
 if (!/^[a-z0-9-]+$/.test(val('id'))) die('--id chỉ gồm chữ thường không dấu, số, gạch nối (vd. ktmt-ck)');
+if (val('hub') && !/^https?:\/\/\S+$/.test(val('hub'))) die('--hub phải là link đầy đủ, vd. https://ten.github.io/on-thi/');
 
 const D = path.resolve(dest);
 if (fs.existsSync(D) && fs.readdirSync(D).length) die(`Thư mục ${D} đã có file – chọn thư mục mới hoặc trống để không ghi đè.`);
@@ -29,7 +31,7 @@ if (mau) {
   fs.copyFileSync(path.join(SKILL, 'mau-' + mau, 'hoc.html'), path.join(D, 'hoc.html'));
 }
 
-const TOKENS = { DONG_MON: [val('ma-mon'), val('mon'), val('truong')].filter(Boolean).join(' · '), TEN_WEB: val('ten'), MON: val('mon'), MA_MON: val('ma-mon') || '', TRUONG: val('truong') || '', ID: val('id'), BRAND: val('brand') || val('ma-mon') || val('mon') };
+const TOKENS = { DONG_MON: [val('ma-mon'), val('mon'), val('truong')].filter(Boolean).join(' · '), TEN_WEB: val('ten'), MON: val('mon'), MA_MON: val('ma-mon') || '', TRUONG: val('truong') || '', ID: val('id'), BRAND: val('brand') || val('ma-mon') || val('mon'), HUB: val('hub') || '' };
 const scripts = '<!-- MO-DUN: script mô-đun môn (assets/mod-*.js) đặt ở đây, trước on-thi.js -->' +
   (mau ? MAU[mau].scripts.map(s => `\n<script src="assets/${s}"></script>`).join('') : '');
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);

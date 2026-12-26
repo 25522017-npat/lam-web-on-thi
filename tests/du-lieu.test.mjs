@@ -36,6 +36,7 @@ function kiemTra() {
     assert.match(SITE.id, /^[a-z0-9-]+$/, 'SITE.id chỉ gồm chữ thường không dấu, số, gạch nối');
     assert.ok(SITE.ten && SITE.mon, 'thiếu SITE.ten / SITE.mon');
     assert.ok(SITE.thangDiem > 0);
+    if (SITE.hub) assert.match(SITE.hub, /^https?:\/\//, 'SITE.hub (nút "← Tất cả môn") phải là link http(s) đầy đủ');
     const so = (SITE.chuong || []).map(c => c.so);
     assert.equal(new Set(so).size, so.length, 'trùng số chương');
     assert.equal(NHANH.size, (SITE.nhanh || []).length, 'trùng id nhóm đề');

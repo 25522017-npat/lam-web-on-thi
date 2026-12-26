@@ -52,6 +52,7 @@ node <skill>/scripts/tao-web.mjs "<thư mục mới>" --ten "Ôn thi KTMT cuối
 
 - Môn CSDL: thêm `--mau csdl` để có sẵn đề, ngân hàng, trắc nghiệm, trang học và mô-đun phụ thuộc hàm. Xem `references/mo-dun-csdl.md`.
 - Script không ghi đè thư mục đã có file.
+- Người dùng có trang tổng hợp các web ôn thi (trang gom link mọi môn): thêm `--hub "<link trang đó>"` để thanh menu có nút "← Tất cả môn". Đăng web xong thì hỏi có thêm thẻ môn mới vào trang tổng hợp không.
 - Web tạo ra gồm 4 trang (`index.html`, `hoc.html`, `de-thi.html`, `luyen-tap.html`), thư mục `assets/` và `README.md`.
 
 ## Bước 3: Soạn nội dung
@@ -155,4 +156,5 @@ scripts/tao-web.mjs        tạo web mới
 scripts/kiem-tra.mjs       chạy tests/ trên một web
 tests/engine.test.mjs      test engine + mô-đun fd (không cần web)
 tests/du-lieu.test.mjs     test dữ liệu và link của một web
+tests/tao-web.test.mjs     test script tạo web (--hub)
 ```

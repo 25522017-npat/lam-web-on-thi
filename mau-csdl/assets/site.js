@@ -4,6 +4,7 @@ var SITE = {
   ten: '{{TEN_WEB}}',
   mon: '{{MON}}', maMon: '{{MA_MON}}', truong: '{{TRUONG}}',
   brand: ['{{BRAND}}', 'ôn thi cuối kỳ'],
+  hub: '{{HUB}}',
   thangDiem: 10,
   chuong: [
     { so: 1, ten: 'Tổng quan CSDL' }, { so: 2, ten: 'Mô hình quan hệ' }, { so: 3, ten: 'Đại số quan hệ' },

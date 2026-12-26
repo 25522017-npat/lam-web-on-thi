@@ -4,6 +4,7 @@ var SITE = {
   ten: '{{TEN_WEB}}',
   mon: '{{MON}}', maMon: '{{MA_MON}}', truong: '{{TRUONG}}',
   brand: ['{{BRAND}}', 'ôn thi cuối kỳ'], // chữ đậm + chữ nhỏ ở góc trái thanh menu
+  hub: '{{HUB}}',            // link trang tổng hợp các web ôn thi → nút "← Tất cả môn" trên thanh menu; để '' thì không hiện
   thangDiem: 10,             // tổng điểm mỗi đề (test kiểm đề nào cũng cộng đủ, trừ đề có tongDiem riêng)
   chuong: [],                // [{ so: 1, ten: 'Tổng quan' }, …] – trắc nghiệm và thống kê chia theo đây
   nhanh: [{ id: 'lt', ten: 'Lý thuyết' }], // nhóm đề (vd. lý thuyết / thực hành); EXAMS[].nhanh và KHUNG[].nhanh lấy id ở đây

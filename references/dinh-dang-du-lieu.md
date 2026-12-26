@@ -33,6 +33,7 @@ Mục lục:
 | `id` | Chữ thường không dấu, số, gạch nối (`ktmt-ck`). Tiến độ lưu ở localStorage khóa `onthi.<id>.v1`. Mọi web trên `<tên>.github.io` dùng chung localStorage, nên 2 web khác nhau phải khác `id`. |
 | `ten`, `mon`, `maMon`, `truong` | Tên web, tên môn, mã môn, trường |
 | `brand` | `[chữ đậm, chữ nhỏ]` ở góc trái thanh menu |
+| `hub` | Link đầy đủ tới trang tổng hợp các web ôn thi của người dùng (vd. `https://ten.github.io/on-thi/`). Có thì thanh menu hiện nút "← Tất cả môn" (điện thoại chỉ hiện "←"); `''` thì không hiện. `tao-web.mjs --hub` điền sẵn. |
 | `thangDiem` | Tổng điểm mỗi đề. Test kiểm mọi đề và mọi khung đề cộng đủ số này. |
 | `chuong` | `[{ so: 1, ten: 'Tổng quan' }, …]`. Trắc nghiệm và thống kê chia theo đây. |
 | `nhanh` | Nhóm đề, ví dụ `[{ id: 'lt', ten: 'Lý thuyết' }, { id: 'th', ten: 'Thực hành' }]` |

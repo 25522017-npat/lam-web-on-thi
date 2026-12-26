@@ -1,4 +1,4 @@
-/* Khung chung cho mọi trang: thanh menu (đọc SITE.nav trong site.js), nút sáng/tối.
+/* Khung chung cho mọi trang: thanh menu (đọc SITE.nav trong site.js), nút "← Tất cả môn" (SITE.hub), nút sáng/tối.
    Đặt <script src="assets/shell.js"></script> ngay sau <body data-page="..."> để menu hiện trước nội dung; site.js nạp trong <head>. */
 (function () {
   const S = window.SITE || {}, NAV = S.nav || [], brand = S.brand || [S.ten || 'Ôn thi', ''];
@@ -13,6 +13,7 @@
   body.insertAdjacentHTML('afterbegin',
     `<header class="topbar">` +
     (body.hasAttribute('data-toc') ? `<button class="menu-btn" type="button" aria-label="Mở mục lục" aria-expanded="false" aria-controls="toc">☰</button>` : '') +
+    (S.hub ? `<a class="hub-link" href="${S.hub}" aria-label="Tất cả môn ôn thi" title="Tất cả môn ôn thi">←<span> Tất cả môn</span></a>` : '') +
     `<a class="brand" href="index.html">${brand[0]}<span>${brand[1]}</span></a>` +
     `<nav class="site-nav" aria-label="Trang">${desk}</nav>` +
     `<button class="site-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>` +
