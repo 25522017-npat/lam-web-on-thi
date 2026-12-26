@@ -26,7 +26,8 @@ Người dùng thường là sinh viên tự làm web ôn cho mình và cho lớ
   - Chữ giới thiệu, tóm tắt được soạn nháp, nhưng phải đưa người dùng duyệt.
 - **Tài liệu người dùng đưa (đề, slide, lời giải của họ) giữ nguyên.** Thấy lỗi thì ghi chú và hỏi, không tự sửa.
 - **Không đưa thông tin cá nhân của người khác lên web**: watermark "Downloaded by …", email, MSSV trong file tải về.
-- **Sửa trên máy trước, chỉ push khi người dùng nói rõ** (ví dụ "push đi"), vì web công khai và cả lớp đang dùng.
+- **Web luôn đăng công khai:** repo GitHub public + bật GitHub Pages, không hỏi public hay private (Bước 6).
+- **Web đã đăng thì sửa trên máy trước, chỉ push bản sửa khi người dùng nói rõ** (ví dụ "push đi"), vì cả lớp đang dùng.
 - **Đường dẫn có chữ tiếng Việt** (ví dụ `Desktop\ôn thi…`): viết script bằng công cụ Write, truyền đường dẫn làm tham số. Không nhúng đường dẫn vào chuỗi Python/bash.
 
 ## Bước 1: Hỏi thông tin
@@ -42,7 +43,7 @@ Hỏi gọn trong 1–2 lượt. Chọn lựa thì dùng câu hỏi trắc nghi�
 | Dạng câu | Trắc nghiệm, điền số, tự luận, code; có dạng máy chấm được riêng không | Chọn `kind`, có cần viết mô-đun không |
 | Chạy thật lời giải bằng gì | SQL Server, gcc, Python | Bước 4 |
 | Thư mục tạo web | `D:\...\on-thi-ktmt` (thư mục mới hoặc trống) | Tham số `tao-web.mjs` |
-| Có đăng GitHub Pages không, tên repo | `ON-THI-KTMT` | Bước 6 |
+| Tên repo (luôn public + GitHub Pages) | `ON-THI-KTMT` | Bước 6 |
 
 ## Bước 2: Tạo web từ khung
 
@@ -116,7 +117,13 @@ Xem trên trình duyệt:
 
 ## Bước 6: Đăng lên GitHub Pages
 
-Chỉ làm khi người dùng bảo.
+Luôn làm khi web đã qua Bước 5: repo **public** và bật Pages, không cần hỏi. Không tạo repo private.
+
+Trước lần push đầu tiên, kiểm tra repo không chứa thông tin cá nhân. Lịch sử commit public thì ai cũng đọc được:
+
+- File bàn giao / ghi chú riêng cho Claude (ví dụ `TIEP-TUC.md`) đưa vào `.gitignore`.
+- Tìm tên, email, MSSV, đường dẫn máy cá nhân: `git grep -n -i -E "<tên>|@gmail|Users/"`.
+- Lỡ commit rồi thì gỡ khỏi lịch sử trước khi public (`git filter-branch --index-filter 'git rm --cached --ignore-unmatch <file>' -- main`; sao lưu file trước vì lệnh này xóa cả bản trên máy).
 
 1. `git init`, commit, rồi `gh repo create <tên> --public --source . --push`. Repo cũ thì push vào repo đó, hỏi trước nếu phải thay nhánh `main`.
 2. Bật Pages: `gh api repos/<chủ>/<repo>/pages -X POST -f "source[branch]=main" -f "source[path]=/"`.
